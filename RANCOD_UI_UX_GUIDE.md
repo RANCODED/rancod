@@ -46,6 +46,27 @@ Use this message hierarchy:
 
 > Note: these are static Framer exports. Framer class names (`framer-8N8dI`, `framer-1dfwjp5`, etc.) are build artifacts and should not be treated as stable design tokens. Recreate the look using the tokens below.
 
+### 2.1 Local Brand & Favicon Assets
+
+All brand assets live in `assets/` and are referenced with relative paths: `assets/...` from root pages, `../assets/...` from `service/`, `project/`, and `blog/` detail pages.
+
+| Asset | Use |
+|---|---|
+| `assets/rancod-logo-white.png` | Transparent white full wordmark for dark footer and dark headers |
+| `assets/rancod-logo-white-header.png` | Transparent white full wordmark for desktop headers on dark/gradient heroes |
+| `assets/rancod-logo-dark.png` | Transparent dark full wordmark for light headers (mobile/tablet and detail pages) |
+| `assets/rancod-logo-icon-white.png` | Transparent white R mark for menu overlays and icon-only contexts |
+| `assets/favicon-light.svg` | Favicon for light color schemes: white R mark on black rounded square |
+| `assets/favicon-dark.svg` | Favicon for dark color schemes: black R mark on white rounded square |
+| `assets/favicon.ico` | Multi-size fallback favicon (16/32/48px) |
+| `favicon.ico` (root) | Root fallback for browsers requesting `/favicon.ico` directly |
+| `assets/apple-touch-icon.png` | 180×180 full-bleed black app icon with white R mark |
+| `assets/rancod-navigation.js` | Loaded synchronously in every page `<head>`; forces internal menu/footer/card links to perform full local `.html` navigation instead of Framer's client-side remote router |
+
+Do not place the white transparent wordmarks on light backgrounds; use `rancod-logo-dark.png` instead.
+
+Internal links must use relative `.html` paths (`about.html` from root pages, `../about.html` from detail pages). Framer regenerates some mobile menu and card links at runtime with extensionless paths such as `./project`; `rancod-navigation.js` maps those to the corresponding local `.html` page and prevents the Framer SPA router from loading remote content.
+
 ---
 
 ## 3. Visual Direction
@@ -333,7 +354,9 @@ Structure:
 - Placeholder/label: Inter 14–16px, `#575757`.
 - Focus state: darker border (`#171717`) or subtle outline; no glow.
 - Submit button uses the same pill style as other buttons.
-- Contact page fields: Name, Phone number, Subject, Tell us about your project.
+- Contact page fields: Name, Phone number, Email, Subject, Tell us about your project.
+- Contact submissions use EmailJS (`service_7ilzpz7`, `template_fh0aerp`) and send to `contact@rancod.com`. `assets/rancod-contact-form.js` intercepts the Framer form submit before its remote handler, sends the request, shows a success/error toast, and clears the fields on success. `assets/rancod-contact-form.css` styles the toast and loading button state.
+- The EmailJS template must use `{{to_email}}` for the recipient (or hardcode `contact@rancod.com` in the template), and the production/local domains must be allowed for the EmailJS public key.
 - Newsletter: email input + pill button.
 
 ### 7.8 Footer / CTA
@@ -470,6 +493,7 @@ The visual system is strong and should be kept. The content still contains Frame
 5. **Unify contact details and location.**
    - Footer: `123 Madison Street, New York, NY 10001, United States`, `(+880) 1682837560`, `info@rancod.com`, `support@rancod.com`.
    - Contact page: `(+88) 016-8283-7560`, `contact@rancod.com`, `Uttora, Dhaka, Bangladesh, 1230`.
+   - Contact form submissions are configured to send to `contact@rancod.com` via EmailJS.
    - Pick one real address, phone format, and email set; update everywhere.
 6. **Fix FAQ mismatches.**
    - Several answers do not answer their questions (e.g. "What industries do you work with?" is answered with "Yes. We support early-stage startups..."; "Can you integrate with existing tools?" is answered with project timelines; "How long does a project take to complete?" is answered with an integration answer).

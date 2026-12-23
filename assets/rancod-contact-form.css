@@ -1,0 +1,85 @@
+.rancod-form-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(440px, calc(100vw - 40px));
+  padding: 14px 18px;
+  border-radius: 999px;
+  background: #574abc;
+  color: #ffffff;
+  font-family: Inter, "Inter Placeholder", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  animation: rancod-toast-in 0.3s ease-out;
+}
+
+.rancod-form-toast[hidden] {
+  display: none;
+}
+
+.rancod-form-toast[data-state="loading"] {
+  background: #171717;
+}
+
+.rancod-form-toast[data-state="error"] {
+  background: #7a271a;
+}
+
+.rancod-form-toast__label {
+  flex: none;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #eeecff;
+  color: #2d2285;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.rancod-form-toast[data-state="loading"] .rancod-form-toast__label {
+  background: #e4e4e4;
+  color: #171717;
+}
+
+.rancod-form-toast[data-state="error"] .rancod-form-toast__label {
+  background: #fecdca;
+  color: #912018;
+}
+
+.rancod-form-toast__message {
+  min-width: 0;
+}
+
+.framer-1iwynw0 button[type="submit"].rancod-form-loading {
+  opacity: 0.5 !important;
+  cursor: wait;
+  pointer-events: none;
+}
+
+@keyframes rancod-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .rancod-form-toast {
+    right: 20px;
+    bottom: 20px;
+    left: 20px;
+    border-radius: 16px;
+  }
+}

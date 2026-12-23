@@ -12,11 +12,11 @@
     },
     "cost": 0,
     "tokens": {
-      "input": 77484,
-      "output": 5735,
-      "reasoning": 2701,
+      "input": 88260,
+      "output": 13487,
+      "reasoning": 3392,
       "cache": {
-        "read": 382080,
+        "read": 541440,
         "write": 0
       }
     },
@@ -29,7 +29,7 @@
     "version": "1.19.0",
     "time": {
       "created": 1798026260176,
-      "updated": 1798026328429
+      "updated": 1798026379723
     }
   },
   "messages": [
@@ -1743,7 +1743,8 @@
         "sessionID": "ses_d5d489130ffeWzN3A3JCY40ON8",
         "role": "assistant",
         "time": {
-          "created": 1798026328423
+          "created": 1798026328423,
+          "completed": 1798026374669
         },
         "parentID": "msg_2a2b76ef1001Hi2D4bZYGcwpG3",
         "modelID": "deepseek-v4.1-flash-free",
@@ -1756,16 +1757,172 @@
         },
         "cost": 0,
         "tokens": {
-          "input": 0,
-          "output": 0,
-          "reasoning": 0,
+          "total": 89198,
+          "input": 2459,
+          "output": 7643,
+          "reasoning": 632,
           "cache": {
-            "read": 0,
+            "read": 78464,
             "write": 0
           }
-        }
+        },
+        "finish": "tool-calls"
       },
-      "parts": []
+      "parts": [
+        {
+          "id": "prt_2a2b883e10019VpCrYxDFOamX5",
+          "sessionID": "ses_d5d489130ffeWzN3A3JCY40ON8",
+          "messageID": "msg_2a2b8796700158AMWv91PztmWT",
+          "type": "step-start"
+        },
+        {
+          "id": "prt_2a2b883e2001SHHBjkBcvbaQR3",
+          "sessionID": "ses_d5d489130ffeWzN3A3JCY40ON8",
+          "messageID": "msg_2a2b8796700158AMWv91PztmWT",
+          "type": "reasoning",
+          "text": "Great. Now write file. Should I also modify \"Utomic\" title? They didn't ask, just doc. Mention in doc issues. Maybe could offer next step. Keep final concise, mention file created and key findings.\n\nLet's produce `RANCOD_UI_UX_GUIDE.md`. Make it practical and substantial. Ensure no invented colors beyond extracted. Mention exact gradient. Include responsive breakpoints. Mention desktop export base 1360 fixed, tablet 810, mobile 390. Note Framer breakpoint CSS: 1360+, 810-1359.98, <=809.98.\n\nAlso include current page section outline table.\n\nContent modification guidance aligned with Rancod's positioning:\n- Current homepage hero tagline is already \"Empowering businesses through intelligent automation and scalable AI-driven digital systems\" — keep as foundation.\n- Current service cards are generic agency copy (\"We craft digital experiences...\", \"brands impossible to ignore\", \"websites\") and must be rewritten for small custom LLM / agentic systems.\n- Service detail pages have big generic UI/UX design agency copy (not AI workflow), need rewrite.\n- Blog/project detail pages full of unrelated marketing/design case studies and \"Utomic\" brand; rewrite to Rancod projects/case studies.\n- About page says \"Premon launched...\" legacy template names and \"Md. Nuralam\" CEO, address New York mismatch vs Dhaka contact; unify.\n- Contact phone/emails mismatch between footer ((+880) 1682837560, info@, support@) and contact page ((+88) 016-8283-7560, contact@rancod.com); address New York vs Dhaka.\n- FAQ answers mismatched to questions; rewrite.\n- Pricing plans monthly subscription $299/$799 contradict \"no subscription\" positioning; offer \"custom build / one-time\" tiers or \"managed\" add-on.\n- Nav items \"Service Details\", \"Blog Details\", \"Case Details\", \"404\" are template artifacts visible in menu; simplify nav.\n- Footer/CTA strong \"Build what scales beyond limits\" can stay but align copy with small LLM/no-infra promise.\n\nUI/UX guardrails:\n- Keep light gray canvas, black/white editorial minimal, purple gradient as hero/CTA signature.\n- Big Sora 400, tightened line height (90-118%), no letter spacing; avoid oversized heavy bold.\n- 12px cards, 51px pill buttons, subtle borders #e4e4e4 / #323232, minimal shadows (no heavy shadows).\n- Section rhythm 130px vertical desktop, 100 tablet, 80 mobile; 30/20px gutters.\n- Motion: Framer per-character mask reveal (translateY 130px + blur, opacity) for display; button label slide-up hover; keep smooth, subtle.\n- Accessibility considerations: white text on gradient, contrast of #575757 on #f5f5f5 etc; ensure gradient hero text remains readable (gradient ends dark at bottom).\n\nLet's write file.",
+          "time": {
+            "start": 1798026331106,
+            "end": 1798026335404
+          }
+        },
+        {
+          "id": "prt_2a2b894b3001VZJBcLqI4bFgB4",
+          "sessionID": "ses_d5d489130ffeWzN3A3JCY40ON8",
+          "messageID": "msg_2a2b8796700158AMWv91PztmWT",
+          "type": "text",
+          "text": "Next I will write the Rancod UI/UX design system guide to `RANCOD_UI_UX_GUIDE.md`, covering the extracted palette, typography, spacing, components, and page rules for future edits.",
+          "time": {
+            "start": 1798026335411,
+            "end": 1798026374656
+          }
+        },
+        {
+          "id": "prt_2a2b895c4001ZE5i6x2gi1spLD",
+          "sessionID": "ses_d5d489130ffeWzN3A3JCY40ON8",
+          "messageID": "msg_2a2b8796700158AMWv91PztmWT",
+          "type": "tool",
+          "callID": "call_570f9c1a026c4728931b1045",
+          "tool": "write",
+          "state": {
+            "status": "completed",
+            "input": {
+              "content": "# Rancod UI / UX Design System Guide\n\n> Extracted from the exported Framer HTML pages in this project (Dec 2026 export).\n> Use this file as the single source of truth when editing pages, adding sections, or rebuilding the site in another stack.\n> The goal is to preserve the current visual language and UX while updating the copy and offers to match Rancod's real positioning.\n\n---\n\n## 1. Brand Positioning (use this to judge every content change)\n\nRancod helps companies use AI **without** depending on expensive infrastructure, high-end GPUs, or recurring AI subscriptions.\n\nCore offer:\n\n- Custom **small language models (SLMs)** built for a company, platform, website, or bot.\n- **Agentic software** and custom platform builders.\n- Intelligent automation and scalable, AI-driven digital systems.\n- The value is **cost reduction and ownership**: no giant AI subscription bills, no need for expensive server/GPU setups to run the systems.\n\nRancod should sound like a **practical AI engineering partner**, not a generic marketing/design agency.\n\nUse this message hierarchy:\n\n1. Own your AI instead of renting it.\n2. Small, focused models that run efficiently on modest infrastructure.\n3. Custom systems built around the company's real workflow.\n4. Automation that scales without adding headcount or subscription costs.\n\n---\n\n## 2. Source Pages Inspected\n\n| Page | Purpose |\n|---|---|\n| `index.html` | Home / primary marketing page |\n| `about.html` | Story, team, awards, FAQ |\n| `service.html` | Services listing |\n| `service/*.html` | 7 service detail pages |\n| `project.html` | Case studies listing |\n| `project/*.html` | 7 project detail pages |\n| `blog.html` | Blog listing |\n| `blog/*.html` | 7 blog detail pages |\n| `pricing.html` | Pricing plans + FAQ |\n| `contact.html` | Contact info + form + FAQ |\n| `404.html` | Error page |\n\n> Note: these are static Framer exports. Framer class names (`framer-8N8dI`, `framer-1dfwjp5`, etc.) are build artifacts and should not be treated as stable design tokens. Recreate the look using the tokens below.\n\n---\n\n## 3. Visual Direction\n\n**Vibe:** editorial, minimal, high-contrast, confident, tech-forward.\n\n- Light neutral canvas (`#f5f5f5`) with alternating white (`#fff`) and black (`#000`) bands.\n- Large, airy spacing and oversized typography.\n- **Sora** for almost all display/headline text; **Inter** for body, labels, nav, and buttons.\n- Very tight letter spacing (`0em`) and tight display line-height (`90%–118%`).\n- Cards are flat with `12px` radius, generous padding, and subtle borders instead of drop shadows.\n- Primary buttons are full pills (`51px` radius).\n- The signature color moment is a **purple-to-black radial aurora gradient** in the hero and bottom CTA. Treat it as an accent, not a background used everywhere.\n- Motion is smooth and minimal: per-character fade/blur/translate reveals on big headings, and a slide-up label transition on buttons.\n\n---\n\n## 4. Color Tokens\n\nThese are the exact Framer tokens used across the pages.\n\n| Token | Hex / Value | Role |\n|---|---|---|\n| `--token-cf0b3c31-eadc-4080-99d8-e9f039f69336` | `#171717` | Primary dark text, dark UI text, button text on white |\n| `--token-80d57d10-9407-4b81-9ebf-039a22d1b1f3` | `#ffffff` | White text, card background, button background |\n| `--token-a510900e-9a0e-44b4-af51-7ccb422fc9ac` | `#575757` | Secondary/body text on light backgrounds |\n| `--token-8db83d13-2b7b-4824-8adb-b350c1f880b7` | `#f5f5f5` | Global page background |\n| `--token-97b3e3a2-f22f-443b-a81b-9baf00fcb0de` | `#ffffff1a` | Subtle white surface overlay (10% white) |\n| `--token-3c4c5266-d978-4f76-87a8-23a90c663fe8` | `#e4e4e4` | Light borders/dividers |\n| `--token-15bc3a12-6d62-4dc7-a926-329a654a4f4c` | `#323232` | Borders and dividers on dark sections |\n| `--token-ccdcc334-55d0-4d19-aa6c-499cc8bbe732` | `#000000` | Black sections, primary dark surface, black text |\n| `--token-d7b83a52-2181-4bf6-b700-cf74f18e3c93` | `#ffffff33` | White 20% border on dark surfaces |\n| `--token-2108f2cf-b9dc-472f-a0ad-c04e9660ca61` | `#17171780` | 50% dark overlay |\n| `--token-0acc4d05-beb8-41d7-84e0-688c9fc75bca` | `#00000026` | Soft black overlay (15%) |\n| `--token-61df8cbb-89cd-4d1f-9110-484b763515f4` | `#ffffffb3` | 70% white overlay |\n| — | `#d7d7d7` | Divider on light cards |\n\nPractical CSS variables for new work:\n\n```css\n:root {\n  --color-bg: #f5f5f5;\n  --color-surface: #ffffff;\n  --color-surface-dark: #000000;\n  --color-text: #171717;\n  --color-text-strong: #000000;\n  --color-text-muted: #575757;\n  --color-text-inverse: #ffffff;\n  --color-border: #e4e4e4;\n  --color-border-strong: #d7d7d7;\n  --color-border-dark: #323232;\n  --color-border-on-dark: rgba(255, 255, 255, 0.2);\n  --color-overlay-dark: rgba(0, 0, 0, 0.15);\n  --color-overlay-light: rgba(255, 255, 255, 0.7);\n}\n```\n\n### Purple accent ramp\n\nUsed inside the hero/CTA gradient artwork:\n\n| Step | Hex |\n|---|---|\n| Lightest | `#eeecff` |\n| Light | `#dad6ff` |\n| Soft violet | `#aea6fb` |\n| Primary violet | `#7e72e7` |\n| Deep violet | `#574abc` |\n| Indigo | `#2d2285` |\n| Deep indigo | `#190f65` |\n| Night | `#07003e` |\n| Black | `#000000` |\n\nSignature radial gradient (desktop/tablet):\n\n```css\nbackground: radial-gradient(\n  153.944% 89.968% at 50.5333% 0.853789%,\n  #ffffff 22.9436%,\n  #eeecff 28.3643%,\n  #dad6ff 33.2604%,\n  #aea6fb 40.2947%,\n  #7e72e7 46.6164%,\n  #574abc 52.9953%,\n  #2d2285 60.6561%,\n  #190f65 66.2877%,\n  #07003e 72.7383%,\n  #000000 89.9086%\n);\n```\n\nMobile variant (`<= 809.98px`):\n\n```css\nbackground: radial-gradient(\n  150% 30% at 50.5333% 0.853789%,\n  #ffffff 22.9436%,\n  #eeecff 28.3643%,\n  #dad6ff 33.2604%,\n  #aea6fb 40.2947%,\n  #7e72e7 46.6164%,\n  #574abc 52.9953%,\n  #2d2285 60.6561%,\n  #190f65 66.2877%,\n  #07003e 72.7383%,\n  #000000 89.9086%\n);\n```\n\nBottom CTA uses the same family of colors but with `#f5f5f5` replacing pure white at the light end.\n\n**Color usage rules**\n\n- Keep the page mostly `#f5f5f5`, `#fff`, `#000`, and `#171717`.\n- Use `#575757` for muted body copy; never use it for important labels on dark backgrounds.\n- Use the purple gradient only for hero / full-width CTA / small accent artwork.\n- White text on the gradient is safe in the darker lower half; keep light text away from the white top-left area.\n- Borders are 1px and subtle. Avoid heavy shadows and saturated blues/greens.\n\n---\n\n## 5. Typography\n\n### Fonts\n\n| Family | Weights used | Usage |\n|---|---|---|\n| **Sora** | 400 (regular), 700 (bold) | All headings, display, big statements, stats, card titles |\n| **Inter** | 400, 500, 600, 700 | Body copy, labels, nav links, buttons, form text |\n\n- Load Sora from Google Fonts (Latin + Latin-ext), with `Sora Placeholder` fallback and `sans-serif`.\n- Load Inter from Framer assets / Google Fonts, with `Inter Placeholder` fallback and `sans-serif`.\n- Letter spacing is `0em` everywhere in the current design.\n- Do not add uppercase styling unless it is part of the dedicated display treatment (the giant hero word uses `uppercase`, `90%` line-height).\n\n### Type scale (desktop 1360 / tablet 810 / mobile 390)\n\n| Role | Font | Weight | Size (D/T/M) | Line-height | Notes |\n|---|---|---|---|---|---|\n| Hero kinetic display (`h1` \"Cognitive\") | Sora | 400 | 221px / 120px / 46px | 90% | Uppercase, white, center, per-character reveal |\n| Section headline XL (`h2` / `p`) | Sora | 400 | 60px / 54px / 42px | 112% | Used for major statements (`Build what scales beyond limits`, control system) |\n| Section headline L (`h2`) | Sora | 400 | 52px / 42px / 36px | 112% | Standard section titles |\n| Section headline (`h2`) | Sora | 400 | 48px / 42px / 36px | 118% | Intro/feature headings, `#171717` or `#000` |\n| Card / feature title L (`h3`) | Sora | 400 | 40px / 34px / 28px | 122% | Service/project detail blocks |\n| Card / feature title (`h5`) | Sora | 400 | 32px / 28px / 24px | 128% | Project titles, stats, feature headings |\n| Lead statement / hero tagline (`h6`) | Sora | 400 | 26px / 24px / 22px | 132% | `Empowering businesses...`; also used as large quote/statement |\n| Body default (`p`) | Inter | 400 | 16px | 150% | Paragraphs, muted `#575757` |\n| Body medium (`p`) | Inter | 500 | 16px | 150% | Eyebrow labels, captions, secondary UI |\n| Body semibold (`p`) | Inter | 600 | 16px | 150% | Button labels, compact emphasis |\n| Bold inline | Sora / Inter | 700 | inherited | inherited | Emphasis only, not default headings |\n\nRules:\n\n- Headings use Sora **400** by default. The template's elegance comes from large light-weight type; do not make every heading 700/900.\n- Keep line-height tight on display sizes (90%–118%) and comfortable on body (`150%`).\n- Keep paragraphs narrow: `max-width: 530px–620px` for body columns; `364px` for hero lead.\n- Use sentence case for headings and buttons. Only the giant display word is uppercase.\n\n---\n\n## 6. Layout & Responsive System\n\nThe Framer export is authored at three fixed canvas widths:\n\n| Breakpoint | CSS media range | Canvas width |\n|---|---|---|\n| Desktop | `min-width: 1360px` | 1360px |\n| Tablet | `810px` – `1359.98px` | 810px |\n| Mobile | `max-width: 809.98px` | 390px |\n\n### Containers\n\n- Global content max-width: **1300px**, centered.\n- Side padding: **30px** on desktop/tablet, **20px** on mobile.\n- Header/nav container max-width: **1300px**.\n- Narrower text columns: 530px, 550px, 590px, 620px, 740px.\n- Dense content area (e.g. dashboard/preview): max-width 965px.\n- Two-column card groups often use max 420px–640px cards with equal flex widths.\n\n### Vertical rhythm (desktop / tablet / mobile)\n\n| Section type | Padding top/bottom |\n|---|---|\n| Hero | `370px 30px 80px` / `180px 30px 60px` / `150px 20px 0` |\n| Standard light section | `130px 30px 65px` / `100px 30px 50px` / `80px 20px 40px` |\n| Standard section (symmetric) | `130px 30px` / `100px 30px` / `80px 20px` |\n| Compact band (logo strip/stats) | `65px 30px` / `50px 30px` / `40px 20px` |\n| Before-CTA section | `65px 30px 130px` / `50px 30px 100px` / `40px 20px 80px` |\n| Footer / CTA region | Generous, follows gradient block |\n\n### Gaps\n\n- Common stack gaps: `10px`, `12px`, `15px`, `16px`, `20px`, `24px`, `30px`, `40px`, `50px`, `60px`, `64px`, `80px`, `110px`.\n- Large section child gap: `80px` desktop, `50px` tablet, `40px` mobile.\n- Card content gap: `30px–60px` depending on card size.\n- Grid gap between cards: `20px`.\n\n### Header / Navigation\n\n- Fixed, full-width, transparent background — sits over the hero gradient.\n- Desktop: row, `justify-content: space-between`, `align-items: center`, padding `20px 0`, height content-driven.\n- Logo: `157px × 34px`, white version on dark/hero.\n- Nav links: Inter 16px, white on hero/dark; hover uses underline/line reveal. Right side has a CTA and icon/menu button.\n- Desktop link cluster gap: `64px`.\n- Hamburger button: `40px × 40px` with 20px × 2px bars; mobile `35px`.\n- Mobile menu is full-height overlay with links stacked, gap `20px`, padding `10px 20px 120px`.\n- Nav must stay minimal. Do not add heavy backgrounds or boxes.\n\n### Grid patterns used\n\n- 3-column project cards.\n- 4-column service cards (responsive to 2 columns on tablet, 1 on mobile).\n- 2-column feature/stat split (text left, cards/visual right).\n- 2×2 feature grid inside a bordered rounded container (`1px solid #323232`, radius 12px) on black cards.\n- 3-column pricing cards (middle/featured card is black; side cards are white).\n- 2-column testimonial cards.\n- 4-column blog cards.\n\n---\n\n## 7. Components\n\n### 7.1 Buttons\n\nAll buttons are pills with `border-radius: 51px`.\n\n| Variant | Background | Text | Notes |\n|---|---|---|---|\n| White button (on dark/hero/gradient) | `#ffffff` | `#171717` | Primary on dark surfaces |\n| Dark button (on light) | `#171717` or `#000000` | `#ffffff` | Primary on light surfaces |\n| Ghost / text link | transparent | depends on surface | With arrow icon; no pill |\n\nStructure:\n\n- Outer anchor: `padding: 1px`, `border-radius: 51px`.\n- Inner wrapper: padding `13px 23px`, centered row, radius `51px`.\n- Label: Inter 16px, weight 500 or 600.\n- Full-width buttons exist inside pricing/CTA cards (`width: 100%`).\n- Hover: the label is duplicated; the default label slides up/out and the duplicate slides in from below (`translateY` animation, ~0.3s). Keep this subtle.\n- Pair text CTAs with a small diagonal arrow icon (`↗` style) where used; icons are monochrome and inherit text color.\n\n### 7.2 Cards\n\n- Base radius: **12px** everywhere (cards, media, pricing, containers, forms).\n- Surface variants:\n  - White card: `#ffffff`, dark text, optional `1px solid #e4e4e4`.\n  - Black card: `#000000`, white text, optional `1px solid #323232`.\n- Padding: `30px` standard, `40px` for large cards, `30px 20px` mobile.\n- Typical heights: feature cards `min-height: 530px`; large panel `min-height: 800px`; stat cards ~`150px`; mobile cards become full-width and auto-height.\n- Do not add large shadows. Depth comes from background contrast, spacing, and subtle borders.\n- Images inside cards use `object-fit: cover` and inherit the `12px` radius.\n\n### 7.3 Project / service cards\n\n- Media area at top or full-bleed, text block below/overlaid.\n- Project card shows title, category tags, arrow icon.\n- Service card shows title (Sora ~28–32px), short description (Inter 16px, `#575757`), category tag/label.\n- Hover can scale the image slightly and reveal arrow; keep motion restrained.\n\n### 7.4 Tags / pills / labels\n\n- Small uppercase/eyebrow labels are Inter 16px weight 500, `#575757`, sometimes with a preceding line/dot.\n- Category tags are compact pills with light background or border, radius 999px/12px, small Inter text.\n- Icon chips: `40px–52px` square/circle, monochrome or white with subtle border.\n\n### 7.5 Stats\n\n- Big number: Sora, white or black depending on section, ~32–40px.\n- Suffix (`%`, `+`, `x`) smaller and baseline-aligned.\n- Label below: Inter 16px, muted or white 70%.\n- Example metrics currently used: `12+`, `250+`, `80%`, `10M+`, `2.2x`, `98%`, `240+`, `12.6M+`, `120+`, `96%`.\n- New metrics for Rancod should emphasize cost saved, no subscription, inference cost, deployment speed, etc.\n\n### 7.6 FAQ\n\n- Accordion rows with `1px solid #e4e4e4` dividers, generous vertical padding.\n- Question: Sora or Inter semibold, ~18–22px.\n- Answer: Inter 16px, `#575757`, line-height 150%.\n- Plus/minus icon on the right; smooth height animation.\n- Layout is often two-column: heading + contact prompt on the left, accordion on the right.\n\n### 7.7 Forms (contact / newsletter)\n\n- Fields: white or transparent background, `1px solid #e4e4e4` border, radius 12px, padding ~`13px 16px`.\n- Placeholder/label: Inter 14–16px, `#575757`.\n- Focus state: darker border (`#171717`) or subtle outline; no glow.\n- Submit button uses the same pill style as other buttons.\n- Contact page fields: Name, Phone number, Subject, Tell us about your project.\n- Newsletter: email input + pill button.\n\n### 7.8 Footer / CTA\n\n- Full-width black or gradient-to-black region.\n- Big centered headline: `Build what scales beyond limits` (Sora, 42–60px, `#171717` on light gradient area or white on black).\n- Subcopy centered, max-width ~590px.\n- Pill CTA: `Let's start today`.\n- Bottom footer columns:\n  - Brand blurb.\n  - Links: Projects, Blog, Service details, Project details, Blog details.\n  - Get in touch: phone, emails.\n  - Bottom line: `Copyright © rancod.com`.\n- Footer text is white / white 70%; dividers `#323232` or `rgba(255,255,255,0.2)`.\n\n### 7.9 Motion\n\n- Hero title: per-character reveal, `translateY(130px)` → `0`, `opacity 0 → 1`, blur `10px → 0`, staggered.\n- Section headings also use per-word reveal (`translateY(10px)`, blur, stagger).\n- Buttons: text slide-up swap on hover.\n- Cards: slight image scale / arrow movement on hover.\n- Keep durations ~0.4–0.8s, easing smooth (ease-out/cubic-bezier), no bouncing.\n- Respect `prefers-reduced-motion`: disable character transforms and blur.\n\n---\n\n## 8. Current Page Structure (for consistency when editing)\n\n### Home (`index.html`)\n\n1. Fixed transparent header over hero.\n2. Hero: purple radial gradient, huge kinetic `Cognitive` word, lead statement `Empowering businesses through intelligent automation and scalable AI-driven digital systems`, project preview card, `12+` metric.\n3. \"Who we are\": statement + `More about us` CTA + stat cards (`250+`).\n4. Featured projects: 3 project cards + `View all projects`.\n5. Services: 4 service cards + `View all services`.\n6. Why choose us: statement + `Learn More` + 3 metrics (`80%`, `10M+`, `2.2x`).\n7. \"Your personal AI control system\": text + CTA `View our transparent pricing` + feature cards + dashboard preview.\n8. Price plan: 2 pricing cards.\n9. Testimonials: 3 quote cards with metrics (`120+`, `96%`).\n10. Blog: 4 article cards + `View all blogs`.\n11. Gradient CTA + footer.\n\n### Services listing (`service.html`)\n\n- Hero/intro: `AI services built for tomorrow`.\n- 6 service cards: Intelligent workflow systems, Conversational support agents, Predictive data analysis, Custom model integration, AI content generation, Smart process optimization.\n- Load More.\n- FAQ.\n- CTA + footer.\n\n### Service detail (`service/*.html`)\n\n- Section header: `Services details` + split title.\n- Intro with `Lets work together`.\n- Long content blocks: Overview, Our Process, What We Deliver, Why It Matters.\n- Process steps: Discovery, Planning, Optimization.\n- CTA + footer.\n\n### Projects (`project.html`)\n\n- Hero: `Products built for intelligent growth`.\n- 6 project cards: Nova Brand Identity, Orbit App Redesign, Pulse Campaign Strategy, Apex E-Commerce Platform, Ember Content Engine, Solaris Digital Campaign.\n- Load More, CTA + footer.\n\n### Project detail (`project/*.html`)\n\n- Title split across lines + meta table (Service, Timeline, Client, Location).\n- Sections: Introduction, Project Overview, The Challenge, Our Approach, What We Delivered, The Outcome.\n- CTA + footer.\n\n### Blog (`blog.html`)\n\n- Hero: `The future of adaptive systems`.\n- 6 article cards with author/date.\n- Load More, CTA + footer.\n\n### Blog detail (`blog/*.html`)\n\n- Split title + author/date.\n- Long article with headings.\n- Newsletter signup.\n- CTA + footer.\n\n### About (`about.html`)\n\n- Intro statement + `Who we are` split letter animation.\n- Metrics: `98%`, `240+`, `12.6M+`.\n- CEO card: Md. Nuralam, Chief Executive Office.\n- Story timeline: `2018 — 2022`, `2023 — 2026`.\n- Team: 4 members.\n- Awards: 2026, 2025, 2023, 2021.\n- FAQ, CTA + footer.\n\n### Pricing (`pricing.html`)\n\n- Hero: `Smart value pricing tiers`.\n- 2 plans: AI starter plan (`$299/month`), AI scaling plan (`$799/month`).\n- FAQ, CTA + footer.\n\n### Contact (`contact.html`)\n\n- Hero: `Ready to start your next project?`\n- Phone / Email / Location cards.\n- Contact form.\n- FAQ, CTA + footer.\n\n### 404 (`404.html`)\n\n- `404` + `Sorry, the page you're looking for couldn't be found.` + `Return Home`.\n- CTA + footer.\n\n---\n\n## 9. Content Changes Needed (Important)\n\nThe visual system is strong and should be kept. The content still contains Framer template leftovers and generic agency copy that conflicts with Rancod's positioning.\n\n### High priority\n\n1. **Rewrite service copy for Rancod's real offer.**\n   - Current cards say things like \"We craft digital experiences that are intuitive, elegant, and built to convert\", \"We build brands that are impossible to ignore\", and \"Fast, scalable, and precisely engineered websites\".\n   - Replace with small custom LLM, agentic systems, workflow automation, on-prem/private AI, cost-efficient inference, custom chatbots/agents, platform builders.\n2. **Rewrite service detail page bodies.**\n   - Current `service/intelligent-workflow-systems.html` body is generic UI/UX design agency copy (personas, wireframes, design systems), not AI workflow content.\n   - Every service detail page needs AI-specific Overview / Process / Deliverables / Why It Matters sections.\n3. **Fix pricing to match the \"no subscription\" promise.**\n   - Current `$299/month` and `$799/month` plans look like standard SaaS subscriptions and contradict the core message.\n   - Reframe as one-time custom build / implementation packages, with optional maintenance/support, or clearly explain what is owned vs managed.\n4. **Remove template brand names and placeholder content.**\n   - Titles use `Utomic` in service/project/blog detail pages.\n   - About story uses `Premon`.\n   - Project and blog detail content is unrelated design/marketing case study copy.\n   - Replace with real Rancod projects and articles.\n5. **Unify contact details and location.**\n   - Footer: `123 Madison Street, New York, NY 10001, United States`, `(+880) 1682837560`, `info@rancod.com`, `support@rancod.com`.\n   - Contact page: `(+88) 016-8283-7560`, `contact@rancod.com`, `Uttora, Dhaka, Bangladesh, 1230`.\n   - Pick one real address, phone format, and email set; update everywhere.\n6. **Fix FAQ mismatches.**\n   - Several answers do not answer their questions (e.g. \"What industries do you work with?\" is answered with \"Yes. We support early-stage startups...\"; \"Can you integrate with existing tools?\" is answered with project timelines; \"How long does a project take to complete?\" is answered with an integration answer).\n   - Rewrite FAQ specifically around small LLM ownership, hardware requirements, privacy, integration, timeline, and cost.\n\n### Navigation cleanup\n\nCurrent menu exposes template placeholders: `Service Details`, `Blog Details`, `Case Details`, `Case Details`, `404`.\n\nRecommended main nav:\n\n- Home\n- About\n- Services\n- Case Studies (or Projects)\n- Blog\n- Pricing\n- Contact\n- CTA button: `Book a call` / `Start a project`\n\n### Messaging suggestions\n\nUse the existing tone (confident, short, benefit-led) with Rancod-specific proof points:\n\n- \"Own your AI. No subscriptions. No GPU bills.\"\n- \"Small custom models built for your workflow, not someone else's cloud.\"\n- \"Run intelligent automation on the infrastructure you already have.\"\n- \"Custom SLMs, agents, and platforms that cut recurring AI costs.\"\n\nAvoid generic phrases like \"We build brands that are impossible to ignore\" — they dilute the technical, cost-saving promise.\n\n---\n\n## 10. Do / Don't Rules for Future UI Changes\n\n### Do\n\n- Keep the `#f5f5f5` canvas and alternate white/black sections.\n- Use Sora for headings (mostly weight 400) and Inter for body/UI.\n- Keep tight display line-heights and `0em` letter spacing.\n- Use 12px radius for cards and 51px radius for buttons.\n- Keep max-width 1300px and 30px/20px side padding.\n- Use the purple radial gradient sparingly as the hero/CTA signature.\n- Use monochrome icons that inherit text color.\n- Keep hover motion subtle and add reduced-motion fallbacks.\n- Make sure mobile (390px) layouts stack cleanly and use 20px gutters.\n\n### Don't\n\n- Don't introduce new saturated brand colors outside the purple ramp.\n- Don't use heavy drop shadows or glassmorphism.\n- Don't make body text light gray on white or white text on the light top of the gradient.\n- Don't use bold/black weights for every heading; the design depends on large, light Sora type.\n- Don't stretch paragraphs across the full 1300px container.\n- Don't use more than 2 font families.\n- Don't add dense enterprise-SaaS UI patterns (tables, sidebars, badges everywhere) to marketing pages.\n- Don't let Framer-generated class names leak into new component naming; use semantic names and the CSS variables above.\n\n---\n\n## 11. Reusable CSS Starter\n\n```css\n:root {\n  --bg: #f5f5f5;\n  --surface: #ffffff;\n  --surface-dark: #000000;\n  --text: #171717;\n  --text-muted: #575757;\n  --text-inverse: #ffffff;\n  --border: #e4e4e4;\n  --border-strong: #d7d7d7;\n  --border-dark: #323232;\n  --font-display: \"Sora\", \"Sora Placeholder\", sans-serif;\n  --font-body: \"Inter\", \"Inter Placeholder\", sans-serif;\n  --radius-card: 12px;\n  --radius-pill: 51px;\n  --container: 1300px;\n  --gutter: 30px;\n  --section-y: 130px;\n}\n\nbody {\n  margin: 0;\n  background: var(--bg);\n  color: var(--text);\n  font-family: var(--font-body);\n  font-size: 16px;\n  line-height: 1.5;\n  -webkit-font-smoothing: antialiased;\n}\n\nh1, h2, h3, h4, h5, h6 {\n  font-family: var(--font-display);\n  font-weight: 400;\n  letter-spacing: 0;\n  margin: 0;\n}\n\n.btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  border-radius: var(--radius-pill);\n  padding: 13px 23px;\n  font: 500 16px/1.5 var(--font-body);\n  text-decoration: none;\n  cursor: pointer;\n  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;\n}\n\n.btn--light {\n  background: var(--surface);\n  color: var(--text);\n}\n\n.btn--dark {\n  background: var(--text);\n  color: var(--text-inverse);\n}\n\n.card {\n  border-radius: var(--radius-card);\n  padding: 30px;\n  background: var(--surface);\n}\n\n.card--dark {\n  background: var(--surface-dark);\n  color: var(--text-inverse);\n}\n\n.section {\n  padding: var(--section-y) var(--gutter);\n}\n\n.container {\n  width: 100%;\n  max-width: var(--container);\n  margin: 0 auto;\n}\n\n@media (max-width: 809.98px) {\n  :root {\n    --gutter: 20px;\n    --section-y: 80px;\n  }\n}\n```\n\n---\n\n## 12. Final Reference Snapshot\n\n- Base page background: `#f5f5f5`\n- Main text: `#171717` / `#000000`\n- Muted text: `#575757`\n- Inverse text: `#ffffff`\n- Card radius: `12px`\n- Button radius: `51px`\n- Container: `1300px`\n- Desktop/tablet gutter: `30px`; mobile gutter: `20px`\n- Fonts: Sora 400/700 (display), Inter 400/500/600/700 (UI/body)\n- Signature gradient: `#ffffff → #eeecff → #dad6ff → #aea6fb → #7e72e7 → #574abc → #2d2285 → #190f65 → #07003e → #000000`\n- Core UX: big editorial type, alternating light/white/black bands, flat rounded cards, pill CTAs, restrained motion.\n",
+              "filePath": "/Volumes/NewVolume/RanMac/Programming/framer/rancod/RANCOD_UI_UX_GUIDE.md"
+            },
+            "output": "Wrote file successfully.",
+            "title": "Volumes/NewVolume/RanMac/Programming/framer/rancod/RANCOD_UI_UX_GUIDE.md",
+            "metadata": {
+              "diagnostics": {},
+              "filepath": "/Volumes/NewVolume/RanMac/Programming/framer/rancod/RANCOD_UI_UX_GUIDE.md",
+              "exists": false,
+              "truncated": false
+            },
+            "time": {
+              "start": 1798026374627,
+              "end": 1798026374660
+            }
+          }
+        },
+        {
+          "id": "prt_2a2b92e06001iWY8Bo3CnS7cPU",
+          "sessionID": "ses_d5d489130ffeWzN3A3JCY40ON8",
+          "messageID": "msg_2a2b8796700158AMWv91PztmWT",
+          "type": "step-finish",
+          "reason": "tool-calls",
+          "cost": 0,
+          "tokens": {
+            "total": 89198,
+            "input": 2459,
+            "output": 7643,
+            "reasoning": 632,
+            "cache": {
+              "read": 78464,
+              "write": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "info": {
+        "id": "msg_2a2b92e14001VUDYytI8SBRc73",
+        "sessionID": "ses_d5d489130ffeWzN3A3JCY40ON8",
+        "role": "assistant",
+        "time": {
+          "created": 1798026374676,
+          "completed": 1798026379692
+        },
+        "parentID": "msg_2a2b76ef1001Hi2D4bZYGcwpG3",
+        "modelID": "deepseek-v4.1-flash-free",
+        "providerID": "opencode",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "/Volumes/NewVolume/RanMac/Programming/framer/rancod",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 89381,
+          "input": 8317,
+          "output": 109,
+          "reasoning": 59,
+          "cache": {
+            "read": 80896,
+            "write": 0
+          }
+        },
+        "finish": "stop"
+      },
+      "parts": [
+        {
+          "id": "prt_2a2b93dcc001bj44D6HUHl4ZiL",
+          "sessionID": "ses_d5d489130ffeWzN3A3JCY40ON8",
+          "messageID": "msg_2a2b92e14001VUDYytI8SBRc73",
+          "type": "step-start"
+        },
+        {
+          "id": "prt_2a2b93dce001qCtRSSHN3TXFPV",
+          "sessionID": "ses_d5d489130ffeWzN3A3JCY40ON8",
+          "messageID": "msg_2a2b92e14001VUDYytI8SBRc73",
+          "type": "reasoning",
+          "text": "Created file. Final response concise: path + summary + highlight content issues. Maybe user might expect modifications to pages next; mention doc includes section 9 for content changes. Keep under 4 lines? Since they asked for doc, we can give short summary with bullets maybe. Use file reference.",
+          "time": {
+            "start": 1798026378702,
+            "end": 1798026379078
+          }
+        },
+        {
+          "id": "prt_2a2b93f47001cRn42d7zgEFltU",
+          "sessionID": "ses_d5d489130ffeWzN3A3JCY40ON8",
+          "messageID": "msg_2a2b92e14001VUDYytI8SBRc73",
+          "type": "text",
+          "text": "Created `RANCOD_UI_UX_GUIDE.md` with extracted design tokens: colors, purple gradient, Sora/Inter type scale, breakpoints, spacing, components, motion, page structure, and content changes needed for Rancod's small-LLM/no-subscription positioning.\n\nKey issues documented for next edits: template leftovers (`Utomic`, `Premon`), generic agency copy, mismatched FAQ answers, inconsistent contact info, and subscription-style pricing that conflicts with the \"own your AI\" message.",
+          "time": {
+            "start": 1798026379079,
+            "end": 1798026379688
+          }
+        },
+        {
+          "id": "prt_2a2b941a90011Vlv6r6DliiZiT",
+          "sessionID": "ses_d5d489130ffeWzN3A3JCY40ON8",
+          "messageID": "msg_2a2b92e14001VUDYytI8SBRc73",
+          "type": "step-finish",
+          "reason": "stop",
+          "cost": 0,
+          "tokens": {
+            "total": 89381,
+            "input": 8317,
+            "output": 109,
+            "reasoning": 59,
+            "cache": {
+              "read": 80896,
+              "write": 0
+            }
+          }
+        }
+      ]
     }
   ]
 }

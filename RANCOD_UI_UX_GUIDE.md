@@ -62,10 +62,13 @@ All brand assets live in `assets/` and are referenced with relative paths: `asse
 | `favicon.ico` (root) | Root fallback for browsers requesting `/favicon.ico` directly |
 | `assets/apple-touch-icon.png` | 180×180 full-bleed black app icon with white R mark |
 | `assets/rancod-navigation.js` | Loaded synchronously in every page `<head>`; forces internal menu/footer/card links to perform full local `.html` navigation instead of Framer's client-side remote router |
+| `assets/rancod-content.js` | Loaded synchronously in every page `<head>`; applies Rancod copy, FAQ, service/project/blog content, navigation cleanup, animated-stat overlays, and enforced page titles after Framer hydration |
 
 Do not place the white transparent wordmarks on light backgrounds; use `rancod-logo-dark.png` instead.
 
 Internal links must use relative `.html` paths (`about.html` from root pages, `../about.html` from detail pages). Framer regenerates some mobile menu and card links at runtime with extensionless paths such as `./project`; `rancod-navigation.js` maps those to the corresponding local `.html` page and prevents the Framer SPA router from loading remote content.
+
+Framer's React runtime overwrites edited static body copy and resets `document.title` during hydration, so Rancod content is maintained in `assets/rancod-content.js` and re-applied after hydration. Static `<title>` and meta/OG/Twitter descriptions in each HTML page are also updated directly for crawlers and no-JS fallback.
 
 ---
 
